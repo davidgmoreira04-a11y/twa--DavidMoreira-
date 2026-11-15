@@ -3,11 +3,26 @@ import { getJSON } from './api/getJSON.js'
 
 export const items = ref(null)
 export const status = ref('idle')
+export const error = ref(null) // 1. Adicionar a ref de erro
 
 export async function load() {
   status.value = 'loading'
-  items.value = await getJSON('/items.json')
-  status.value = 'ready' // adicionar try/catch para 'error'
+  error.value = null
+  try {
+    // 2. Envolver o fetch em try/catch
+    items.value = await getJSON('/items.json')
+    status.value = 'ready'
+  } catch (err) {
+    error.value = err.message || String(err)
+    status.value = 'error'
+  }
+}
+
+// 3. Criar a função ensureLoaded
+export function ensureLoaded() {
+  if (!items.value && status.value === 'idle') {
+    load()
+  }
 }
 
 export function addItem(item) {
