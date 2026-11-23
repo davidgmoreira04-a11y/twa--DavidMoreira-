@@ -16,9 +16,8 @@ API REST em Node.js e Express estruturada por entidades, com configuração por 
 1. Instalar as dependências:
    ```bash
    npm install
+```
 
 ## Declaração de uso de IA
 
-## Declaração de uso de IA
-
-Foi utilizada inteligência artificial (Gemini) em casa como ferramenta de apoio para esclarecer dúvidas sobre o enunciado, validar a organização dos ficheiros e ajudar na depuração de erros pontuais de importação e de comandos de teste no PowerShell.
+Foi utilizada inteligência artificial em casa como ferramenta de apoio para esclarecer dúvidas sobre o enunciado, validar a organização dos ficheiros e ajudar na depuração de erros pontuais de importação e de comandos de teste no PowerShell.
