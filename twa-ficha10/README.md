@@ -25,13 +25,6 @@ npm run check            # noutro terminal, com o servidor ligado (correr o seed
 - `check.mjs` adaptado aos `_id` (usa o primeiro da lista, `000000000000000000000000` e `abc`).
 - Bónus: **A** (`PATCH /:id`), **B** (recusa um `developer` inexistente com 400), **D** (`GET /api/developers/:id` devolve também os itens desse developer).
 
-## Perguntas de reflexão
-
-1. O zod só valida o que entra por um pedido HTTP; o modelo valida tudo o que é escrito na base de dados. O `seed.js` escreve sem passar pelo zod — um `price: "free"` no `items.json` só foi recusado pelo modelo (`ValidationError`). Sem `runValidators`, o `findByIdAndUpdate` não valida e um preço negativo ficou guardado (200).
-2. O developer é uma entidade com vida própria, partilhada por vários itens (Larian, Valve…): como referência é guardado uma vez e alterado num só sítio. As `tags` só existem dentro do item e são sempre lidas com ele, por isso ficam embutidas. No projeto: _[completar: a relação da minha entidade com a de um colega e de que lado fica o `ref` — o lado que tem «um»]_.
-3. No Vue, os links passam a `/items/${item._id}`, o `:key` passa a `item._id` e `get(id)` deixa de converter para número (é uma string). O 404 para `/api/items/abc` é decidido no error handler central (`CastError` no `_id`), por isso vale para todas as rotas e entidades sem repetir código.
-4. O PostgreSQL teria recusado o item com um autor que não existe (chave estrangeira) e o `{ nmae: 42, price: 'free' }` (colunas e tipos fixos). O MongoDB guardou ambos; em troca dá documentos flexíveis, dados embutidos lidos de uma vez sem `JOIN` e JSON igual ao da API. Para o projeto: _[completar: escolha e porquê]_.
-
 ## Declaração de uso de IA
 
 Foi utilizada inteligência artificial (Claude) em casa como apoio na passagem do código para o Mongoose, na adaptação do `check.mjs` e na redação deste README. O código foi revisto e testado por mim.
