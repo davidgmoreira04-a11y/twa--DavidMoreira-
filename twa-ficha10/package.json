@@ -1,0 +1,16 @@
+{
+  "name": "twa-ficha10",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env src/server.js",
+    "seed": "node --env-file-if-exists=.env src/seed.js",
+    "check": "node check.mjs"
+  },
+  "dependencies": {
+    "express": "^5.0.0",
+    "mongoose": "^9.13.1",
+    "twa-ficha01": "file:..",
+    "zod": "^4.6.7"
+  }
+}
